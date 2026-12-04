@@ -1,49 +1,30 @@
-<?php
-
-    if (session_status() === PHP_SESSION_NONE) {
-        session_start();
-    }
-
-    require_once __DIR__ . '/app/controller/controller.php';
-    require_once __DIR__ . '/app/controller/usuariocontroller.php';
-
-    $controller = new tarefaController();
-    $usuarioController = new UsuarioController();
-
-    $action = $_GET['action'] ?? 'index';
-
-    switch ($action) {
-
-        case 'criar':
-            $controller->criar();
-            break;
-
-        case 'excluir':
-            $controller->excluir();
-            break;
-
-        case 'editar':
-            $controller->editar();
-            break;
-
-        case 'tarefas':
-            $controller->index();
-            break;
-
-        case 'autenticar':
-            $usuarioController->autenticar();
-            break;
-
-        case 'logout':
-            $usuarioController->logout();
-            break;
-
-        case 'painel':
-            $usuarioController->painel();
-            break;
-
-        default:
-            $usuarioController->index();
-            break;
-    }
-?>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+</head>
+<body>
+    <h2>Bem Vindo ao Mural!</h2>
+    <p>escolha a sua turma:</p>
+    <label>
+        <input type="radio" name="turma" id="">
+        Info4V
+    </label>
+    <label>
+        <input type="radio" name="turma" id="">
+        Info3V
+    </label>
+    <label>
+        <input type="radio" name="turma" id="">
+        Info2M
+    </label>
+    <label>
+        <input type="radio" name="turma" id="">
+        Info1V
+    </label>
+    <br>
+    <button type="submit">continuar</button>
+</body>
+</html>
