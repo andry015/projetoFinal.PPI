@@ -25,15 +25,15 @@ class UsuarioController{
         }
 
         $turma = trim($_POST['turma']);
-        $senha = $_POST['senha'];
+        $senha = trim($_POST['senha']);
 
         if(empty($turma) || empty($senha)){
-            $erro = "preencha seu email e senha";
+            $erro = "preencha sua turma ou senha";
             include __DIR__ . "/../view/login.php";
             exit;
         }
         
-        $usuario = $this->UsuarioModel->buscarPorEmail($turma);
+        $usuario = $this->UsuarioModel->buscarPorTurma($turma);
 
         if($usuario && password_verify($senha, $usuario['senha'])){
 

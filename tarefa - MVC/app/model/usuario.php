@@ -10,8 +10,8 @@ class Usuario {
         $this->conn = $db->conectar();
     }
 
-    public function buscarPorEmail($turma) {
-        $sql = "SELECT * FROM 'login' WHERE turma = ?";
+    public function buscarPorTurma($turma) {
+        $sql = "SELECT * FROM loguin WHERE turma = ?" ;
         $stmt = $this->conn->prepare($sql);
         $stmt->bind_param("s", $turma);
         $stmt->execute();
