@@ -15,6 +15,8 @@ class UsuarioController{
             exit;
         }
 
+        $turmas = $this->UsuarioModel->listarTurmas();
+
         include __DIR__ . "/../view/login.php";
     }
 
@@ -31,6 +33,7 @@ class UsuarioController{
         }
         
         $usuario = $this->UsuarioModel->buscarPorTurma($turma);
+        
 
         if($usuario && password_verify($senha, $usuario['senha'])){
 

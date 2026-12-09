@@ -19,6 +19,20 @@ class Usuario {
         $resultado = $stmt->get_result();
         return $resultado->fetch_assoc();
     }
+
+    public function listarTurmas(){
+    $sql = "SELECT id, turma FROM loguin";
+
+    $resultado = $this->conn->query($sql);
+
+    $turmas = [];
+
+    while($row = $resultado->fetch_assoc()){
+        $turmas[] = $row;
+    }
+
+    return $turmas;
+}
 }
 
 ?>
