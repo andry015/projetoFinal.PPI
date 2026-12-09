@@ -16,14 +16,19 @@
     <?php endif; ?>
     <!--form pra enviar os dados pela URL -->
 
+    <?php $turmas = $turmas ?? []; ?>
+
     <!-- fazer um forteach-->
     <form action="index.php?action=autenticar" method="POST">
     <label>
-        <?php
-
-        
-        ?>
-        <input type="radio" name="turma" value="info4v" id="">
+        <?php foreach ($turmas as $turma): ?>
+            <label>
+                <input type="radio"name="turma"value="<?php echo htmlspecialchars($turma['turma']); ?>">
+                    <?php echo htmlspecialchars($turma['turma']); ?>
+            </label>
+        <br>
+        <?php endforeach; ?>
+        <!--<input type="radio" name="turma" value="info4v" id="">
         Info4V
     </label>
     <label>
@@ -38,7 +43,7 @@
         <input type="radio" name="turma" value="info1v" id="">
         Info1V
     </label>
-
+    -->
     <p>
         <label>Senha</label>
         <input type="password" name="senha">
