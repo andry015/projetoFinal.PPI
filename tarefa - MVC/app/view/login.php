@@ -16,16 +16,17 @@
     <?php endif; ?>
     <!--form pra enviar os dados pela URL -->
 
+    <?php $turmas = $turmas ?? []; ?>
+
     <!-- fazer um forteach-->
     <form action="index.php?action=autenticar" method="POST">
-        <label>
-            <?php foreach($turmas as $turma): ?>
-    
-            <input type="radio"name="turma"value="<?php echo htmlspecialchars($turma['turma']); ?>">
-                <?php echo htmlspecialchars($turma['turma']); ?>
-        </labe>
+        <?php foreach ($turmas as $turma): ?>
+            <label>
+                <input type="radio"name="turma"value="<?php echo htmlspecialchars($turma['turma']); ?>">
+                    <?php echo htmlspecialchars($turma['turma']); ?>
+            </label>
         <br>
-    <?php endforeach; ?>
+        <?php endforeach; ?>
 
     <p>
         <label>Senha</label>
