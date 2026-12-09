@@ -48,5 +48,19 @@
     <button type="submit">continuar</button>
     </form>
     
+    <br>
+    <form action="" method="post">
+        <label>
+        <input type="radio" name="adm" value="sim" id="">
+        sim
+    </label>
+
+    <label>
+        <input type="radio" name="adm" value="nao" id="">
+        não
+    </label>
+    <button type="submit">proseguir</button>
+    </form>
+
 </body>
 </html>
