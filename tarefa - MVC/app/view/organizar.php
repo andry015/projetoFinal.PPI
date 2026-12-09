@@ -1,3 +1,12 @@
+<?php
+session_start();
+
+if(!isset($_SESSION['usuario'])){
+    header('Location: login.php');
+    exit;
+}
+?>
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -10,11 +19,25 @@
     <h2>Controle de matérias:</h2>
     <br>
 
-    <input id="texto" type="text" placeholder="digite sua tarefa...">
-    <button id="acrescentar">pronto</button>
-    <div id="lista"></div>
+    <!--<input id="texto" type="text" placeholder="digite sua tarefa...">
+    <button id="acrescentar">pronto</button>-->
+    <h3>Atividades</h3>
+    <div id="atividade"></div>
+    <br>
 
-    <!--
+    <h3>Trabalhos</h3>
+    <div id="trabalho"></div>
+    <br>
+
+    <h3>Provas</h3>
+    <div id="prova"></div>
+    <br>
+
+    <h3>Projetos</h3>
+    <div id="projeto"></div>
+    <br>
+
+<!--
     <script>
         const input = document.getElementById('texto');
         const lista = document.getElementById('lista');
@@ -40,7 +63,8 @@
         document.getElementById('acrescentar').onclick = adicionar;
         input.addEventListener('keydown', e => { if (e.key === 'Enter') adicionar(); });
     </script>
-    -->
+-->
+    <button type="button" onclick="window.location.href='login.php'">Sair</button>
 
 </body>
 </html>
