@@ -18,14 +18,19 @@
 
     <!-- fazer um forteach-->
     <form action="index.php?action=autenticar" method="POST">
-    <label>
-
-        <?php foreach($turmas as $turma): ?>
-            <label>
-                <input type="radio"name="turma"value="<?php echo htmlspecialchars($turma['turma']); ?>">
-            </label>
-        <?php echo htmlspecialchars($turma['turma']); ?>
+        <label>
+            <?php foreach($turmas as $turma): ?>
+    
+            <input type="radio"name="turma"value="<?php echo htmlspecialchars($turma['turma']); ?>">
+                <?php echo htmlspecialchars($turma['turma']); ?>
+        </labe>
+        <br>
     <?php endforeach; ?>
+
+    <p>
+        <label>Senha</label>
+        <input type="password" name="senha">
+    </p>
 
     <br>
     <button type="submit">continuar</button>

@@ -28,6 +28,7 @@ class UsuarioController{
 
         if(empty($turma) || empty($senha)){
             $erro = "preencha sua turma ou senha";
+            $turmas = $this->UsuarioModel->listarTurmas();
             include __DIR__ . "/../view/login.php";
             exit;
         }
@@ -47,6 +48,7 @@ class UsuarioController{
         }
 
         $erro = "Turma ou senha estão incorretos";
+        $turmas = $this->UsuarioModel->listarTurmas();
         include __DIR__ . '/../view/login.php';
     }
 
@@ -55,6 +57,7 @@ class UsuarioController{
             header("Location: index.php");
             exit;
         }
+        $turmas = $this->UsuarioModel->listarTurmas();
         include __DIR__ . '/../view/painel.php';
     }
 
