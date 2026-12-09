@@ -15,8 +15,16 @@
         </p>
     <?php endif; ?>
     <!--form pra enviar os dados pela URL -->
+
+    <!-- fazer um forteach-->
     <form action="index.php?action=autenticar" method="POST">
     <label>
+        <?php
+
+        foreach(){
+
+        }
+        ?>
         <input type="radio" name="turma" value="info4v" id="">
         Info4V
     </label>
