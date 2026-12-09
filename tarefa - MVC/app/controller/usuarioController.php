@@ -19,13 +19,10 @@ class UsuarioController{
     }
 
     public function autenticar(){
-        if(!isset($_POST['turma'],$_POST['senha'])){
-            header("Location: index.php");
-            exit;
-        }
+        
 
-        $turma = trim($_POST['turma']);
-        $senha = trim($_POST['senha']);
+        $turma = trim($_POST['turma'] ?? '');
+        $senha = trim($_POST['senha'] ?? '');
 
         if(empty($turma) || empty($senha)){
             $erro = "preencha sua turma ou senha";
@@ -46,7 +43,7 @@ class UsuarioController{
 
         }
 
-        $erro = "E-mail ou senha estão incorretos";
+        $erro = "Turma ou senha estão incorretos";
         include __DIR__ . '/../view/login.php';
     }
 
