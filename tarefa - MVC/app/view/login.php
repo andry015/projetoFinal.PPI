@@ -21,9 +21,7 @@
     <label>
         <?php
 
-        foreach(){
-
-        }
+        
         ?>
         <input type="radio" name="turma" value="info4v" id="">
         Info4V
