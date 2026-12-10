@@ -28,5 +28,8 @@
     <br>
     <button type="submit">continuar</button>
     </form>
+    <form action="index.php?action=logout" method="POST">
+        <button type="submit">Sair</button>
+    </form>
 </body>
 </html>

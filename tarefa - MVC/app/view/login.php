@@ -31,7 +31,7 @@
         <label>Senha</label>
         <input type="password" name="senha">
     </p>
-
+            <h2> Você é administrador?</h2>
         <label>
             <input type="radio" name="adm" value= true id="">
             sim
