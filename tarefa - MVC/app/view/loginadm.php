@@ -7,7 +7,7 @@
 </head>
 <body>
     <h2>Bem Vindo ao Mural!</h2>
-    <p>escolha a sua turma:</p>
+    <!--<p>escolha a sua turma:</p>-->
     <!--pra mostrar o erro ao  altenticar -->
     <?php if(isset($erro)): ?>
         <p style="color: red;">
