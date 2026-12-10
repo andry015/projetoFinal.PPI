@@ -4,9 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
+    <link rel="stylesheet" href="app/style/estilo.css">
 </head>
 <body>
-    <h2>Bem Vindo ao Mural!</h2>
+    <h2>Bem Vindo ao Mural Acadêmico (╥﹏╥) </h2>
     <p>escolha a sua turma:</p>
     <!--pra mostrar o erro ao  altenticar -->
     <?php if(isset($erro)): ?>
@@ -28,10 +29,10 @@
         <?php endforeach; ?>
 
     <p>
-        <label>Senha</label>
+        <label>Digite a senha da sua turma</label>
         <input type="password" name="senha">
     </p>
-            <h2> Você é administrador?</h2>
+            <h2> Você é representante de turma?</h2>
         <label>
             <input type="radio" name="adm" value= true id="">
             sim
@@ -43,7 +44,7 @@
         </label>
 
     <br>
-    <button type="submit">proseguir</button>
+    <button type="submit">Continuar</button>
     </form>
     
     <br>

@@ -5,11 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Painel do Aluno</title>
+    <link rel="stylesheet" href="app/style/estilo.css">
 </head>
 
 <body>
 
-    <h1>Bem-vindo ao Mural Acadêmico</h1>
+    <h1>Aqui é o Mural Acadêmico da sua turma! ˙ᵕ˙</h1>
 
     <h2>
         <?php echo htmlspecialchars($_SESSION['nome']); ?>
@@ -17,64 +18,51 @@
 
     <h2>Controle de matérias:</h2>
 
-    <?php
-
+        <?php
     $categorias = [
         'atividade' => 'Atividades',
-        'trabalho' => 'Trabalhos',
-        'prova' => 'Provas',
-        'projeto' => 'Projetos'
+        'trabalho'  => 'Trabalhos',
+        'prova'     => 'Provas',
+        'projeto'   => 'Projetos'
     ];
-
-    foreach ($categorias as $tipo => $nomeCategoria):
-
     ?>
 
-        <h3><?php echo $nomeCategoria; ?></h3>
+    <div class="quadro">
+        <?php foreach ($categorias as $tipo => $nomeCategoria): ?>
 
-        <?php
+            <section class="coluna <?php echo $tipo; ?>">
+                <h3 class="coluna-titulo"><?php echo $nomeCategoria; ?></h3>
 
-        $encontrou = false;
+                <?php
+                $encontrou = false;
+                foreach ($publicacoes as $publicacao):
+                    if ($publicacao['tipo'] === $tipo):
+                        $encontrou = true;
+                ?>
+                    <article class="card">
+                        <p><?php echo htmlspecialchars($publicacao['descricao']); ?></p>
+                        <small>
+                            <?php
+                            $data = new DateTime($publicacao['data_criacao']);
+                            echo htmlspecialchars($data->format('d/m/Y H:i'));
+                            ?>
+                        </small>
+                    </article>
+                <?php
+                    endif;
+                endforeach;
 
-        foreach ($publicacoes as $publicacao):
+                if (!$encontrou):
+                ?>
+                    <p class="vazio">Não há itens ainda!</p>
+                <?php endif; ?>
+            </section>
 
-            if ($publicacao['tipo'] === $tipo):
-
-                $encontrou = true;
-
-        ?>
-
-                <p>
-                    <?php echo htmlspecialchars($publicacao['descricao']); ?>
-                </p>
-
-                <small>
-                    <?php
-                    $data = new DateTime($publicacao['data_criacao']);
-                    echo htmlspecialchars($data->format('d/m/Y H:i'));
-                    ?>
-                </small>
-
-                <hr>
-
-        <?php
-
-            endif;
-
-        endforeach;
-
-        if (!$encontrou):
-
-        ?>
-
-            <p>Não há itens ainda!</p>
-
-        <?php endif; ?>
-
-    <?php endforeach; ?>
+        <?php endforeach; ?>
+    </div>
 
     <form action="index.php?action=logout" method="POST">
-        <button type="submit">Sair</button>
+        <button type="submit">Voltar</button>
     </form>
 
 </body>

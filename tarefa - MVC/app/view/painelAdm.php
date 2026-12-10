@@ -68,6 +68,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Painel do Administrador</title>
+    <link rel="stylesheet" href="app/style/estilo.css">
     <style>
         .modal {
             display: none;

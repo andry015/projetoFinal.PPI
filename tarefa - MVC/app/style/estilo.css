@@ -1,1 +1,438 @@
-/*a*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap');
+
+:root {
+  /* base */
+  --fundo: #ffffff;
+  --fundo-degrade: #f6f8fc;      
+  --texto: #2b2b2b;
+  --texto-suave: #6b6b6b;
+  --borda: #e8e8e8;
+  --destaque: #2b2b2b;         
+  --raio: 12px;
+  --sombra: 0 1px 3px rgba(0, 0, 0, .08), 0 1px 2px rgba(0, 0, 0, .04);
+
+
+  --h2-texto: #7a4a00;
+  --h2-fundo: #fdf0c4;
+
+
+  --atividade-coluna: #eef5fc;  --atividade-tag: #d3e5ef;  --atividade-ponto: #3b82f6;
+  --trabalho-coluna:  #eff7f1;  --trabalho-tag:  #d3e8d9;  --trabalho-ponto:  #3f9b5f;
+  --prova-coluna:     #fdf1f0;  --prova-tag:     #f8d4d0;  --prova-ponto:     #e5534b;
+  --projeto-coluna:   #f6f1fb;  --projeto-tag:   #e3d4f3;  --projeto-ponto:   #9b6bd1;
+}
+
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { min-height: 100%; }
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 40px 20px;
+
+  /* tudo centralizado */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--texto);
+  line-height: 1.5;
+  background: linear-gradient(180deg, var(--fundo) 0%, var(--fundo-degrade) 100%) fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* textos */
+h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.8rem, 4.5vw, 2.9rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+h2 {
+  display: inline-block;
+  margin: 20px 0 14px;
+  padding: 6px 18px;
+  border-radius: 999px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--h2-texto);
+  background: var(--h2-fundo);
+}
+
+h3 { margin: 0 0 12px; font-size: 1rem; font-weight: 600; }
+
+p { margin: 0 0 12px; }
+small { color: var(--texto-suave); }
+hr { border: 0; border-top: 1px solid var(--borda); margin: 12px 0; }
+
+
+/* =========================================================
+   3. FORMULÁRIOS E CAMPOS
+   ========================================================= */
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+form br { display: none; }
+
+input[type="text"],
+input[type="password"],
+select {
+  font: inherit;
+  padding: 11px 16px;
+  color: var(--texto);
+  background: #fff;
+  border: 1.5px solid var(--borda);
+  border-radius: var(--raio);
+  transition: border-color .15s, box-shadow .15s;
+}
+
+input[type="text"]::placeholder,
+input[type="password"]::placeholder { color: #a3a3a3; }
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+select:focus {
+  outline: none;
+  border-color: var(--atividade-ponto);
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, .15);
+}
+
+select { cursor: pointer; }
+
+/* rótulos */
+label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* rádios (turma, sim/não) viram "pílulas" clicáveis */
+label:has(input[type="radio"]) {
+  width: 100%;
+  justify-content: center;
+  padding: 10px 14px;
+  background: #fff;
+  border: 1.5px solid var(--borda);
+  border-radius: var(--raio);
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+
+label:has(input[type="radio"]):hover {
+  background: #fafafa;
+  border-color: #c9c9c9;
+}
+
+label:has(input[type="radio"]:checked) {
+  font-weight: 600;
+  background: var(--atividade-coluna);
+  border-color: var(--atividade-ponto);
+}
+
+input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--atividade-ponto);
+}
+
+
+/* =========================================================
+   4. BOTÕES
+   ========================================================= */
+button {
+  font-family: inherit;
+  font-size: .95rem;
+  font-weight: 600;
+  letter-spacing: .2px;
+  padding: 11px 22px;
+  color: #fff;
+  background: var(--destaque);
+  border: 2px solid transparent;
+  border-radius: 999px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, .15);
+  cursor: pointer;
+  transition: transform .15s, box-shadow .15s, background .15s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, .18);
+}
+
+button:active {
+  transform: translateY(0) scale(.97);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .15);
+}
+
+button:focus-visible {
+  outline: 3px solid rgba(59, 130, 246, .5);
+  outline-offset: 2px;
+}
+
+/* Sair / Voltar: claro com borda */
+form[action*="logout"] button {
+  color: var(--texto);
+  background: #fff;
+  border-color: var(--borda);
+  box-shadow: var(--sombra);
+}
+form[action*="logout"] button:hover { background: #f6f6f6; }
+
+/* Editar: azul suave */
+.acoes button[type="button"] {
+  color: #1e5a8a;
+  background: var(--atividade-tag);
+  box-shadow: none;
+}
+
+/* Excluir: vermelho suave */
+form.inline button {
+  color: #b42318;
+  background: #fde4e1;
+  box-shadow: none;
+}
+
+
+/* =========================================================
+   5. TELAS DE LOGIN (aluno e administrador)
+   ========================================================= */
+form[action*="autenticar"],
+form[action*="verificarSenha"] {
+  width: 100%;
+  max-width: 420px;
+  margin-top: 12px;
+  padding: 28px;
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+}
+
+/* esconde o segundo formulário vazio do login (evita um cartão em branco) */
+form[action*="autenticar"] ~ form { display: none; }
+
+form[action*="autenticar"] button,
+form[action*="verificarSenha"] button { width: 100%; }
+
+/* subtítulo dentro do cartão */
+form h2 {
+  margin: 8px 0 0;
+  font-size: .95rem;
+}
+
+/* campo de senha */
+form p {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  margin: 0;
+}
+
+form p > label {
+  justify-content: center;
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+
+input[type="password"] { width: 100%; }
+
+/* mensagem de erro do login */
+p[style*="color: red"] {
+  padding: 10px 16px;
+  font-weight: 500;
+  color: #b42318 !important;
+  background: #fff1f0;
+  border: 1px solid #f8d4d0;
+  border-radius: var(--raio);
+}
+
+
+/* =========================================================
+   6. PAINEL DO ADMINISTRADOR: formulário "Acrescente uma lista"
+   ========================================================= */
+body > h2 + form[action*="painelAdm"] {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+  max-width: 720px;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-radius: 18px;
+  box-shadow: var(--sombra);
+}
+
+body > h2 + form[action*="painelAdm"] input[type="text"] {
+  flex: 1 1 240px;
+}
+
+
+/* =========================================================
+   7. QUADRO KANBAN (colunas lado a lado)
+   ========================================================= */
+.quadro {
+  display: flex;
+  flex-wrap: wrap;           /* em telas pequenas as colunas descem */
+  justify-content: center;
+  align-items: flex-start;   /* cada coluna tem a altura do seu conteúdo */
+  gap: 20px;
+  width: 100%;
+  max-width: 1300px;
+  margin: 24px auto;
+}
+
+.coluna {
+  flex: 1 1 240px;
+  min-width: 240px;
+  max-width: 320px;
+  padding: 14px;
+  background: var(--coluna-fundo);
+  border-radius: 16px;
+}
+
+/* título da coluna: etiqueta com bolinha colorida */
+.coluna-titulo {
+  display: inline-block;
+  margin: 0 0 14px;
+  padding: 4px 14px;
+  background: var(--coluna-tag);
+  border-radius: 999px;
+}
+
+.coluna-titulo::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 8px;
+  background: var(--coluna-ponto);
+  border-radius: 50%;
+}
+
+/* cada categoria usa as suas cores */
+.coluna.atividade { --coluna-fundo: var(--atividade-coluna); --coluna-tag: var(--atividade-tag); --coluna-ponto: var(--atividade-ponto); }
+.coluna.trabalho  { --coluna-fundo: var(--trabalho-coluna);  --coluna-tag: var(--trabalho-tag);  --coluna-ponto: var(--trabalho-ponto); }
+.coluna.prova     { --coluna-fundo: var(--prova-coluna);     --coluna-tag: var(--prova-tag);     --coluna-ponto: var(--prova-ponto); }
+.coluna.projeto   { --coluna-fundo: var(--projeto-coluna);   --coluna-tag: var(--projeto-tag);   --coluna-ponto: var(--projeto-ponto); }
+
+/* cards brancos arredondados */
+.card {
+  margin-bottom: 12px;
+  padding: 14px;
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+
+.card p {
+  margin: 0 0 8px;
+  font-weight: 500;
+  overflow-wrap: anywhere;   /* textos longos não estouram o card */
+}
+
+.card small { display: block; font-size: .8rem; }
+
+.vazio {
+  margin: 4px 0 0;
+  font-size: .9rem;
+  color: var(--texto-suave);
+}
+
+/* botões Editar / Excluir dentro do card */
+.acoes {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.acoes button {
+  padding: 6px 14px;
+  font-size: .85rem;
+}
+
+
+/* =========================================================
+   8. JANELA DE EDIÇÃO (modal)
+   O display (abrir/fechar) continua sendo controlado pelo JS.
+   Aqui só mudamos a aparência.
+   ========================================================= */
+#modalEditar {
+  z-index: 50;
+  background-color: rgba(20, 24, 31, .45);
+  backdrop-filter: blur(3px);
+}
+
+#modalEditar .modal-conteudo {
+  width: min(92vw, 420px);
+  margin: 12vh auto 0;
+  padding: 26px;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .25);
+  animation: abrir-janela .2s ease;
+}
+
+#modalEditar h2 { margin-top: 0; }
+
+#modalEditar input[type="text"],
+#modalEditar button { width: 100%; }
+
+/* Cancelar: claro com borda */
+#modalEditar button[type="button"] {
+  color: var(--texto);
+  background: #fff;
+  border-color: var(--borda);
+  box-shadow: none;
+}
+
+@keyframes abrir-janela {
+  from { opacity: 0; transform: translateY(12px) scale(.98); }
+  to   { opacity: 1; transform: none; }
+}
+
+
+/* =========================================================
+   9. CELULAR E TABLET
+   ========================================================= */
+@media (max-width: 760px) {
+  body { padding: 28px 14px; }
+
+  .coluna {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+
+  form[action*="autenticar"],
+  form[action*="verificarSenha"] { padding: 22px; }
+}
+
+
+/* =========================================================
+   10. ACESSIBILIDADE: respeita quem desativa animações
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
