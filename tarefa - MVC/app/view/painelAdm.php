@@ -20,7 +20,7 @@
         <option value="trabalho">Trabalho</option>
         <option value="prova">Prova</option>
         <option value="projeto">Projeto</option>
-    </select> 
+    </select>
     <button id="acrescentar">pronto!</button>
 
     <h3>Atividades</h3>

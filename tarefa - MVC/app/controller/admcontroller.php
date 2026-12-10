@@ -3,50 +3,47 @@
 require_once __DIR__ . '/../model/adm.php';
 
 class admController {
-
     private $admModel;
-
 
     public function __construct() {
         $this->admModel = new adm();
     }
 
-    public function verificarSenha(){
+    public function verificarSenha() {
+        $senhaadm = trim($_POST['senhaadm'] ?? '');
 
-    $senhaadm = trim($_POST['senhaadm'] ?? '');
+        if (empty($senhaadm)) {
+            $erro = "Digite a senha do administrador!";
+            include __DIR__ . '/../view/loginadm.php';
+            exit;
+        }
 
-    if(empty($senhaadm)){
-        $erro = "Digite a senha do administrador!";
-        include __DIR__ . "/../view/loginadm.php";
-        exit;
-    }
+        if (!isset($_SESSION['id_adm'])) {
+            header("Location: index.php");
+            exit;
+        }
 
-    if(!isset($_SESSION['id'])){
-        header("Location: index.php");
-        exit;
-    }
+        $adm = $this->admModel->buscarPorId($_SESSION['id_adm']);
 
-    $adm = $this->admModel->buscarPorId($_SESSION['id']);
+        if ($adm && password_verify($senhaadm, $adm['senha'])) {
+            session_regenerate_id(true);
 
-    if($adm && !empty($adm['senha_adm']) && password_verify($senhaadm, $adm['senha_adm'])){
+            $_SESSION['tipo'] = 'adm';
 
-        session_regenerate_id(true);
-        $_SESSION['tipo'] = 'adm';
-
-        header("Location: index.php?action=painelAdm");
-        exit;
-
-    } else {
+            header("Location: index.php?action=painelAdm");
+            exit;
+        }
 
         $erro = "Senha do administrador incorreta!";
-        include __DIR__ . "/../view/loginadm.php";
+        include __DIR__ . '/../view/loginadm.php';
         exit;
     }
-}
 
-
-    public function painelAdm(){
-        if(!isset($_SESSION['id'])){
+    public function painelAdm() {
+        if (
+            !isset($_SESSION['id_adm']) ||
+            ($_SESSION['tipo'] ?? '') !== 'adm'
+        ) {
             header("Location: index.php");
             exit;
         }

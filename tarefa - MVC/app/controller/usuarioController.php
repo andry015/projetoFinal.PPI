@@ -2,109 +2,115 @@
 
 require_once __DIR__ . '/../model/usuario.php';
 
-class UsuarioController{
+class UsuarioController {
     private $UsuarioModel;
 
-    public function __construct(){
+    public function __construct() {
         $this->UsuarioModel = new Usuario();
     }
+    #obs: estudar isso
+    public function index() {
+        if (isset($_SESSION['tipo'])) {
+            if ($_SESSION['tipo'] === 'adm') {
+                header("Location: index.php?action=painelAdm");
+                exit;
+            }
 
-    public function index(){
-        if(isset($_SESSION['id'])){
-            header("location: index.php?action=painelAluno");
-            exit;
+            if ($_SESSION['tipo'] === 'aluno') {
+                header("Location: index.php?action=painelAluno");
+                exit;
+            }
         }
 
         $turmas = $this->UsuarioModel->listarTurmas();
 
-        include __DIR__ . "/../view/login.php";
+        include __DIR__ . '/../view/login.php';
     }
 
-    public function autenticar(){
+    public function autenticar() {
+        $adm_sim_nao = $_POST['adm'] ?? '';
+        $turma = trim($_POST['turma'] ?? '');
+        $senha = trim($_POST['senha'] ?? '');
 
-    $adm_sim_nao = $_POST['adm'] ?? '';
+        if (
+            empty($turma) ||
+            ($adm_sim_nao !== 'true' && $adm_sim_nao !== 'false') ||
+            ($adm_sim_nao === 'false' && empty($senha))
+        ) {
+            $erro = "Preencha todos os campos!";
+            $turmas = $this->UsuarioModel->listarTurmas();
+            include __DIR__ . '/../view/login.php';
+            exit;
+        }
 
-    $turma = trim($_POST['turma'] ?? '');
-    $senha = trim($_POST['senha'] ?? '');
+        $dadosTurma = $this->UsuarioModel->buscarPorTurma($turma);
 
-    if (empty($turma) || empty($senha) || ($adm_sim_nao !== 'true' && $adm_sim_nao !== 'false')) {
-        $erro = "Preencha todos os campos!";
-        $turmas = $this->UsuarioModel->listarTurmas();
-        include __DIR__ . "/../view/login.php";
-        exit;
-    }
+        if (!$dadosTurma) {
+            $erro = "Turma não encontrada!";
+            $turmas = $this->UsuarioModel->listarTurmas();
+            include __DIR__ . '/../view/login.php';
+            exit;
+        }
 
-    $usuario = $this->UsuarioModel->buscarPorTurma($turma);
-
-    // ENTRADA DO ADMINISTRADOR
-    if ($adm_sim_nao === 'true') {
-
-        if ($usuario && password_verify($senha, $usuario['senha'])) {
-
+        // ENTRADA DO ADMINISTRADOR
+        if ($adm_sim_nao === 'true') {
             session_regenerate_id(true);
 
-            $_SESSION['id'] = $usuario['id'];
-            $_SESSION['nome'] = $usuario['nome'];
+            $_SESSION['id_adm'] = $dadosTurma['id_adm'];
+            $_SESSION['id_turma'] = $dadosTurma['id'];
+            $_SESSION['nome'] = $dadosTurma['nome'];
 
             header("Location: index.php?action=loginadm");
             exit;
-
-        } else {
-            $erro = "Turma ou senha incorretas!";
-            $turmas = $this->UsuarioModel->listarTurmas();
-            include __DIR__ . "/../view/login.php";
-            exit;
         }
-    }
 
-    // ENTRADA DO ALUNO
-    if ($adm_sim_nao === 'false') {
-
-        if ($usuario && password_verify($senha, $usuario['senha'])) {
-
+        // ENTRADA DO ALUNO
+        if (password_verify($senha, $dadosTurma['senha'])) {
             session_regenerate_id(true);
 
-            $_SESSION['id'] = $usuario['id'];
-            $_SESSION['nome'] = $usuario['nome'];
+            $_SESSION['id_turma'] = $dadosTurma['id'];
+            $_SESSION['id'] = $dadosTurma['id'];
+            $_SESSION['nome'] = $dadosTurma['nome'];
             $_SESSION['tipo'] = 'aluno';
 
             header("Location: index.php?action=painelAluno");
             exit;
-
-        } else {
-            $erro = "Turma ou senha incorretas!";
-            $turmas = $this->UsuarioModel->listarTurmas();
-            include __DIR__ . "/../view/login.php";
-            exit;
         }
-    }
-}
 
-    public function painelAluno(){
-        if(!isset($_SESSION['id'])){
+        $erro = "Turma ou senha incorretas!";
+        $turmas = $this->UsuarioModel->listarTurmas();
+        include __DIR__ . '/../view/login.php';
+        exit;
+    }
+
+    public function painelAluno() {
+        if (
+            !isset($_SESSION['id_turma']) ||
+            ($_SESSION['tipo'] ?? '') !== 'aluno'
+        ) {
             header("Location: index.php");
             exit;
         }
+
         $turmas = $this->UsuarioModel->listarTurmas();
         include __DIR__ . '/../view/painelAluno.php';
     }
 
-    public function loginadm(){
-        if(!isset($_SESSION['id'])){
+    public function loginadm() {
+        if (!isset($_SESSION['id_adm'])) {
             header("Location: index.php");
             exit;
         }
-        $turmas = $this->UsuarioModel->listarTurmas();
+
         include __DIR__ . '/../view/loginadm.php';
     }
 
-    public function logout(){
+    public function logout() {
+        $_SESSION = [];
         session_destroy();
-        
+
         header("Location: index.php");
         exit;
     }
 }
-
-
 ?>

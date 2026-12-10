@@ -19,7 +19,5 @@ class adm {
         $resultado = $stmt->get_result();
         return $resultado->fetch_assoc();
     }
-
 }
-
 ?>
