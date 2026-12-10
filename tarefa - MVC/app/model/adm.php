@@ -10,10 +10,10 @@ class adm {
         $this->conn = $db->conectar();
     }
 
-    public function buscarSenha($senhaadm) {
-        $sql = "SELECT * FROM loguin WHERE senha_adm = ?" ;
+    public function buscarPorId($id) {
+        $sql = "SELECT * FROM loguin WHERE id = ?";
         $stmt = $this->conn->prepare($sql);
-        $stmt->bind_param("s", $senhaadm);
+        $stmt->bind_param("i", $id);
         $stmt->execute();
 
         $resultado = $stmt->get_result();
