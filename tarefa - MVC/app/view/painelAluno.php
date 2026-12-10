@@ -1,71 +1,82 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home</title>
+    <title>Painel do Aluno</title>
 </head>
+
 <body>
 
-    <h1 id="">
-        Bem-vindo ao Mural Acadêmico
-    </h1>
+    <h1>Bem-vindo ao Mural Acadêmico</h1>
 
-    <h1 id="">
-        <?php echo ($_SESSION['nome']); ?>
-    </h1>
+    <h2>
+        <?php echo htmlspecialchars($_SESSION['nome']); ?>
+    </h2>
 
     <h2>Controle de matérias:</h2>
-    <br>
 
-    <!--<input id="texto" type="text" placeholder="digite sua tarefa...">
-    <button id="acrescentar">pronto</button>-->
-    <h3>Atividades</h3>
-    <div id="atividade"></div>
-    <br>
+    <?php
 
-    <h3>Trabalhos</h3>
-    <div id="trabalho"></div>
-    <br>
+    $categorias = [
+        'atividade' => 'Atividades',
+        'trabalho' => 'Trabalhos',
+        'prova' => 'Provas',
+        'projeto' => 'Projetos'
+    ];
 
-    <h3>Provas</h3>
-    <div id="prova"></div>
-    <br>
+    foreach ($categorias as $tipo => $nomeCategoria):
 
-    <h3>Projetos</h3>
-    <div id="projeto"></div>
-    <br>
+    ?>
 
-<!--
-    <script>
-        const input = document.getElementById('texto');
-        const lista = document.getElementById('lista');
+        <h3><?php echo $nomeCategoria; ?></h3>
 
-        function adicionar() {
-            const valor = input.value.trim();
-            if (!valor) return;
+        <?php
 
-            const caixa = document.createElement('div');
-            caixa.className = 'caixinha';
-            caixa.textContent = valor;
+        $encontrou = false;
 
-            const remover = document.createElement('button');
-            remover.textContent = '×';
-            remover.onclick = () => caixa.remove();
-            caixa.appendChild(remover);
+        foreach ($publicacoes as $publicacao):
 
-            lista.appendChild(caixa);
-            input.value = '';
-            input.focus();
-        }
+            if ($publicacao['tipo'] === $tipo):
 
-        document.getElementById('acrescentar').onclick = adicionar;
-        input.addEventListener('keydown', e => { if (e.key === 'Enter') adicionar(); });
-    </script>
--->
+                $encontrou = true;
+
+        ?>
+
+                <p>
+                    <?php echo htmlspecialchars($publicacao['descricao']); ?>
+                </p>
+
+                <small>
+                    <?php
+                    $data = new DateTime($publicacao['data_criacao']);
+                    echo htmlspecialchars($data->format('d/m/Y H:i'));
+                    ?>
+                </small>
+
+                <hr>
+
+        <?php
+
+            endif;
+
+        endforeach;
+
+        if (!$encontrou):
+
+        ?>
+
+            <p>Não há itens ainda!</p>
+
+        <?php endif; ?>
+
+    <?php endforeach; ?>
+
     <form action="index.php?action=logout" method="POST">
-    <button type="submit">Voltar</button>
+        <button type="submit">Sair</button>
     </form>
 
 </body>
+
 </html>

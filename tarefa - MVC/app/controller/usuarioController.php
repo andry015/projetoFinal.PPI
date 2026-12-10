@@ -3,14 +3,17 @@
 require_once __DIR__ . '/../model/usuario.php';
 
 class UsuarioController {
+
     private $UsuarioModel;
 
     public function __construct() {
         $this->UsuarioModel = new Usuario();
     }
-    #obs: estudar isso
+
     public function index() {
+
         if (isset($_SESSION['tipo'])) {
+
             if ($_SESSION['tipo'] === 'adm') {
                 header("Location: index.php?action=painelAdm");
                 exit;
@@ -28,6 +31,7 @@ class UsuarioController {
     }
 
     public function autenticar() {
+
         $adm_sim_nao = $_POST['adm'] ?? '';
         $turma = trim($_POST['turma'] ?? '');
         $senha = trim($_POST['senha'] ?? '');
@@ -39,6 +43,7 @@ class UsuarioController {
         ) {
             $erro = "Preencha todos os campos!";
             $turmas = $this->UsuarioModel->listarTurmas();
+
             include __DIR__ . '/../view/login.php';
             exit;
         }
@@ -48,12 +53,14 @@ class UsuarioController {
         if (!$dadosTurma) {
             $erro = "Turma não encontrada!";
             $turmas = $this->UsuarioModel->listarTurmas();
+
             include __DIR__ . '/../view/login.php';
             exit;
         }
 
         // ENTRADA DO ADMINISTRADOR
         if ($adm_sim_nao === 'true') {
+
             session_regenerate_id(true);
 
             $_SESSION['id_adm'] = $dadosTurma['id_adm'];
@@ -66,10 +73,10 @@ class UsuarioController {
 
         // ENTRADA DO ALUNO
         if (password_verify($senha, $dadosTurma['senha'])) {
+
             session_regenerate_id(true);
 
             $_SESSION['id_turma'] = $dadosTurma['id'];
-            $_SESSION['id'] = $dadosTurma['id'];
             $_SESSION['nome'] = $dadosTurma['nome'];
             $_SESSION['tipo'] = 'aluno';
 
@@ -79,11 +86,13 @@ class UsuarioController {
 
         $erro = "Turma ou senha incorretas!";
         $turmas = $this->UsuarioModel->listarTurmas();
+
         include __DIR__ . '/../view/login.php';
         exit;
     }
 
     public function painelAluno() {
+
         if (
             !isset($_SESSION['id_turma']) ||
             ($_SESSION['tipo'] ?? '') !== 'aluno'
@@ -92,11 +101,15 @@ class UsuarioController {
             exit;
         }
 
-        $turmas = $this->UsuarioModel->listarTurmas();
+        $publicacoes = $this->UsuarioModel->listarMuralPorTurma(
+            $_SESSION['id_turma']
+        );
+
         include __DIR__ . '/../view/painelAluno.php';
     }
 
     public function loginadm() {
+
         if (!isset($_SESSION['id_adm'])) {
             header("Location: index.php");
             exit;
@@ -106,11 +119,14 @@ class UsuarioController {
     }
 
     public function logout() {
+
         $_SESSION = [];
+
         session_destroy();
 
         header("Location: index.php");
         exit;
     }
 }
+
 ?>
