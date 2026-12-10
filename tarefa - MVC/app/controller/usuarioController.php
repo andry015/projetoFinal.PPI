@@ -12,23 +12,10 @@ class UsuarioController {
 
     public function index() {
 
-        if (isset($_SESSION['tipo'])) {
+    $turmas = $this->UsuarioModel->listarTurmas();
 
-            if ($_SESSION['tipo'] === 'adm') {
-                header("Location: index.php?action=painelAdm");
-                exit;
-            }
-
-            if ($_SESSION['tipo'] === 'aluno') {
-                header("Location: index.php?action=painelAluno");
-                exit;
-            }
-        }
-
-        $turmas = $this->UsuarioModel->listarTurmas();
-
-        include __DIR__ . '/../view/login.php';
-    }
+    include __DIR__ . '/../view/login.php';
+}
 
     public function autenticar() {
 
@@ -59,28 +46,33 @@ class UsuarioController {
         }
 
         // ENTRADA DO ADMINISTRADOR
+        // ENTRADA DO ADMINISTRADOR
         if ($adm_sim_nao === 'true') {
 
+            $_SESSION = [];
             session_regenerate_id(true);
 
             $_SESSION['id_adm'] = $dadosTurma['id_adm'];
             $_SESSION['id_turma'] = $dadosTurma['id'];
             $_SESSION['nome'] = $dadosTurma['nome'];
+                $_SESSION['tipo'] = 'aguardando_adm';
 
             header("Location: index.php?action=loginadm");
             exit;
         }
 
         // ENTRADA DO ALUNO
+        // ENTRADA DO ALUNO
         if (password_verify($senha, $dadosTurma['senha'])) {
 
+            $_SESSION = [];
             session_regenerate_id(true);
 
             $_SESSION['id_turma'] = $dadosTurma['id'];
             $_SESSION['nome'] = $dadosTurma['nome'];
             $_SESSION['tipo'] = 'aluno';
 
-            header("Location: index.php?action=painelAluno");
+                header("Location: index.php?action=painelAluno");
             exit;
         }
 
