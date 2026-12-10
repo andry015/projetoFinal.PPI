@@ -6,9 +6,11 @@
 
     require_once __DIR__ . '/app/controller/alunoController.php';
     require_once __DIR__ . '/app/controller/usuarioController.php';
+    require_once __DIR__ . '/app/controller/admController.php';
 
     $controller = new alunoController();
     $usuarioController = new UsuarioController();
+    $admcontroller = new admController();
 
     $action = $_GET['action'] ?? 'index';
 
@@ -43,6 +45,14 @@
 
         case 'painelAluno':
             $usuarioController->painelAluno();
+            break;
+
+        case 'verificarSenha':
+            $admcontroller->verificarSenha();
+            break;
+
+        case 'painelAdm':
+            $admcontroller->painelAdm();
             break;
 
         default:
