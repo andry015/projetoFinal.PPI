@@ -4,8 +4,8 @@
         session_start();
     }
 
-    require_once __DIR__ . '/app/controller/alunocontroller.php';
-    require_once __DIR__ . '/app/controller/usuariocontroller.php';
+    require_once __DIR__ . '/app/controller/alunoController.php';
+    require_once __DIR__ . '/app/controller/usuarioController.php';
 
     $controller = new alunoController();
     $usuarioController = new UsuarioController();

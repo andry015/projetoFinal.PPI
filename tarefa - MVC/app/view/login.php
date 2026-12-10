@@ -16,6 +16,8 @@
     <?php endif; ?>
     <!--form pra enviar os dados pela URL -->
 
+    <?php $turmas = $turmas ?? []; ?>
+
     <!-- fazer um forteach-->
     <form action="index.php?action=autenticar" method="POST">
         <?php foreach($turmas as $turma): ?>
@@ -23,8 +25,7 @@
             <input type="radio"name="turma"value="<?php echo htmlspecialchars($turma['turma']); ?>">
                 <?php echo htmlspecialchars($turma['turma']); ?>
         </label>
-        <br>
-    <?php endforeach; ?>
+        <?php endforeach; ?>
 
     <p>
         <label>Senha</label>
@@ -35,7 +36,7 @@
             <input type="radio" name="adm" value= true id="">
             sim
         </label>
-        
+
         <label>
             <input type="radio" name="adm" value= false id="">
             não
