@@ -6,7 +6,9 @@
     <title>login</title>
 </head>
 <body>
+
     <h2>Bem Vindo ADM digita sua senha para acessa seu painel do Administrador!</h2>
+
     <!--pra mostrar o erro ao  altenticar -->
     <?php if(isset($erro)): ?>
         <p style="color: red;">
