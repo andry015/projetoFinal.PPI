@@ -2,7 +2,7 @@
 
 require_once __DIR__ . '/../config/database.php';
 
-class Aluno{
+class admMvc{
     private $conn;
 
     public function __construct(){
@@ -16,7 +16,7 @@ class Aluno{
     $id_usuario = intval($id_usuario);
     $tarefas = [];
 
-    $sql = "SELECT * FROM tarefas
+    $sql = "SELECT * FROM mural
             WHERE id_usuario = $id_usuario
             ORDER BY data_criacao DESC";
 
@@ -37,7 +37,7 @@ class Aluno{
     $descricao = $this->conn->real_escape_string($descricao);
     $id_usuario = intval($id_usuario);
 
-    $sql = "INSERT INTO tarefas (descricao, id_usuario)
+    $sql = "INSERT INTO mural (descricao, id_usuario)
             VALUES ('$descricao', $id_usuario)";
 
     return $this->conn->query($sql);
@@ -49,7 +49,7 @@ class Aluno{
     $id = intval($id);
     $id_usuario = intval($id_usuario);
 
-    $sql = "DELETE FROM tarefas
+    $sql = "DELETE FROM mural
             WHERE id = $id AND id_usuario = $id_usuario";
 
     return $this->conn->query($sql);
@@ -62,7 +62,7 @@ class Aluno{
         $id = intval($id);
         $id_usuario = intval($id_usuario);
 
-        $sql = "UPDATE tarefas
+        $sql = "UPDATE mural
                 SET descricao = '$descricao'
                 WHERE id = $id AND id_usuario = $id_usuario";
 

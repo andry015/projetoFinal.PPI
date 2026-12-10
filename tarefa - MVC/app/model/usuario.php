@@ -11,7 +11,7 @@ class Usuario {
     }
 
     public function buscarPorTurma($turma) {
-        $sql = "SELECT * FROM loguin WHERE turma = ?" ;
+        $sql = "SELECT * FROM turmas WHERE turma = ?" ;
         $stmt = $this->conn->prepare($sql);
         $stmt->bind_param("s", $turma);
         $stmt->execute();
@@ -21,7 +21,7 @@ class Usuario {
     }
 
     public function listarTurmas(){
-    $sql = "SELECT id, turma FROM loguin";
+    $sql = "SELECT id, turma FROM turmas";
 
     $resultado = $this->conn->query($sql);
 

@@ -11,7 +11,7 @@ class adm {
     }
 
     public function buscarPorId($id) {
-        $sql = "SELECT * FROM loguin WHERE id = ?";
+        $sql = "SELECT * FROM administradores WHERE id = ?";
         $stmt = $this->conn->prepare($sql);
         $stmt->bind_param("i", $id);
         $stmt->execute();

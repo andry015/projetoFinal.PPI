@@ -1,13 +1,13 @@
 <?php
 
-require_once __DIR__ . '/../model/aluno.php';
+require_once __DIR__ . '/../model/admMvc.php';
 
-class alunoController {
+class admMvcController {
 
-    private $tarefaModel;
+    private $admMvcModel;
 
     public function __construct() {
-        $this->tarefaModel = new Aluno();
+        $this->admMvcModel = new admMvc();
     }
 
     public function index() {
@@ -18,7 +18,7 @@ class alunoController {
         }
 
         $id_usuario = $_SESSION['id'];
-        $tarefas = $this->tarefaModel->listar($id_usuario);
+        $tarefas = $this->admMvcModel->listar($id_usuario);
 
         include __DIR__ . '/../view/listar.php';
     }
@@ -32,7 +32,7 @@ class alunoController {
 
         if (isset($_POST['descricao']) && !empty(trim($_POST['descricao']))) {
             $id_usuario = $_SESSION['id'];
-            $this->tarefaModel->criar($_POST['descricao'], $id_usuario);
+            $this->admMvcModel->criar($_POST['descricao'], $id_usuario);
         }
 
         header("Location: index.php?action=tarefas");
@@ -50,7 +50,7 @@ class alunoController {
             $id = $_GET['id'];
             $id_usuario = $_SESSION['id'];
 
-            $this->tarefaModel->excluir($id, $id_usuario);
+            $this->admMvcModel->excluir($id, $id_usuario);
         }
 
         header("Location: index.php?action=tarefas");
@@ -70,7 +70,7 @@ class alunoController {
             $descricao = $_POST['descricao'];
             $id_usuario = $_SESSION['id'];
 
-            $this->tarefaModel->editar($descricao, $id, $id_usuario);
+            $this->admMvcModel->editar($descricao, $id, $id_usuario);
         }
 
         header("Location: index.php?action=tarefas");

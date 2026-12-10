@@ -4,11 +4,11 @@
         session_start();
     }
 
-    require_once __DIR__ . '/app/controller/alunoController.php';
+    require_once __DIR__ . '/app/controller/admMvcController.php';
     require_once __DIR__ . '/app/controller/usuarioController.php';
     require_once __DIR__ . '/app/controller/admController.php';
 
-    $controller = new alunoController();
+    $controller = new admMvcController();
     $usuarioController = new UsuarioController();
     $admcontroller = new admController();
 
