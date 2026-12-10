@@ -19,26 +19,6 @@
     <!-- fazer um forteach-->
     <form action="index.php?action=autenticar" method="POST">
     <label>
-        <?php
-
-        
-        ?>
-        <input type="radio" name="turma" value="info4v" id="">
-        Info4V
-    </label>
-    <label>
-        <input type="radio" name="turma" value="info3v" id="">
-        Info3V
-    </label>
-    <label>
-        <input type="radio" name="turma" value="info2m" id="">
-        Info2M
-    </label>
-    <label>
-        <input type="radio" name="turma" value="info1v" id="">
-        Info1V
-    </label>
-
     <p>
         <label>Senha</label>
         <input type="password" name="senha">

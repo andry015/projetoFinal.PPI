@@ -33,13 +33,16 @@
         case 'autenticar':
             $usuarioController->autenticar();
             break;
+        case 'loginadm':
+            $usuarioController->loginadm();
+            break;
 
         case 'logout':
             $usuarioController->logout();
             break;
 
-        case 'painel':
-            $usuarioController->painel();
+        case 'painelAluno':
+            $usuarioController->painelAluno();
             break;
 
         default:

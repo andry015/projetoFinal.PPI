@@ -8,7 +8,7 @@
 <body>
 
     <h1 id="">
-        Bem-vindo ao painel,
+        Bem-vindo ao Mural Acadêmico
     </h1>
 
     <h1 id="">
@@ -64,7 +64,7 @@
     </script>
 -->
     <form action="index.php?action=logout" method="POST">
-    <button type="submit">Sair</button>
+    <button type="submit">Voltar</button>
     </form>
 
 </body>

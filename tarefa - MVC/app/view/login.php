@@ -18,12 +18,11 @@
 
     <!-- fazer um forteach-->
     <form action="index.php?action=autenticar" method="POST">
+        <?php foreach($turmas as $turma): ?>
         <label>
-            <?php foreach($turmas as $turma): ?>
-    
             <input type="radio"name="turma"value="<?php echo htmlspecialchars($turma['turma']); ?>">
                 <?php echo htmlspecialchars($turma['turma']); ?>
-        </labe>
+        </label>
         <br>
     <?php endforeach; ?>
 
@@ -32,22 +31,22 @@
         <input type="password" name="senha">
     </p>
 
+        <label>
+            <input type="radio" name="adm" value= true id="">
+            sim
+        </label>
+        
+        <label>
+            <input type="radio" name="adm" value= false id="">
+            não
+        </label>
+
     <br>
-    <button type="submit">continuar</button>
+    <button type="submit">proseguir</button>
     </form>
     
     <br>
-    <form action="" method="post">
-        <label>
-        <input type="radio" name="adm" value="sim" id="">
-        sim
-    </label>
-
-    <label>
-        <input type="radio" name="adm" value="nao" id="">
-        não
-    </label>
-    <button type="submit">proseguir</button>
+    <form action="index.php?action=autenticar" method="post">
     </form>
 
 </body>
