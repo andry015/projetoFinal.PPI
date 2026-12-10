@@ -1,12 +1,3 @@
-<?php
-session_start();
-
-if(!isset($_SESSION['usuario'])){
-    header('Location: login.php');
-    exit;
-}
-?>
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -29,6 +20,7 @@ if(!isset($_SESSION['usuario'])){
         <option value="trabalho">Trabalho</option>
         <option value="prova">Prova</option>
         <option value="projeto">Projeto</option>
+    </select> 
     <button id="acrescentar">pronto!</button>
 
     <h3>Atividades</h3>
@@ -46,7 +38,6 @@ if(!isset($_SESSION['usuario'])){
     <h3>Projetos</h3>
     <div id="projeto"></div>
     <br>
-
 
     <script>
         const input = document.getElementById('texto');
@@ -75,6 +66,7 @@ if(!isset($_SESSION['usuario'])){
         input.addEventListener('keydown', e => { if (e.key === 'Enter') adicionar(); });
     </script>
 
-    <button type="button" onclick="window.location.href='login.php'">Sair</button>
+    <form action="index.php?action=logout" method="POST">
+    <button type="submit">Voltar</button>
 </body>
 </html>
