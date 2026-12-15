@@ -46,10 +46,6 @@
     <br>
     <button type="submit">Continuar</button>
     </form>
-    
-    <br>
-    <form action="index.php?action=autenticar" method="post">
-    </form>
 
 </body>
 </html>

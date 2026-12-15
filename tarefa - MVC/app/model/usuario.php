@@ -41,9 +41,7 @@ class Usuario {
 
     public function listarMuralPorTurma($id_turma) {
 
-        $sql = "SELECT id, tipo, descricao, data_criacao
-                FROM mural
-                WHERE id_turma = ?
+        $sql = "SELECT id, tipo, descricao, data_criacao FROM mural WHERE id_turma = ?
                 ORDER BY data_criacao DESC";
 
         $stmt = $this->conn->prepare($sql);

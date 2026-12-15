@@ -10,71 +10,107 @@ class admMvcController {
         $this->admMvcModel = new admMvc();
     }
 
+    // Abrir painel do administrador
     public function index() {
 
-        if (!isset($_SESSION['id'])) {
+        if (!isset($_SESSION['id_adm']) || !isset($_SESSION['id_turma']) || ($_SESSION['tipo'] ?? '') !== 'adm') {
             header("Location: index.php");
             exit;
         }
 
-        $id_usuario = $_SESSION['id'];
-        $tarefas = $this->admMvcModel->listar($id_usuario);
+        $id_turma = $_SESSION['id_turma'];
 
-        include __DIR__ . '/../view/listar.php';
+        $categorias = [
+            'atividade' => 'Atividades',
+            'trabalho'  => 'Trabalhos',
+            'prova'     => 'Provas',
+            'projeto'   => 'Projetos'
+        ];
+
+        $publicacoes = $this->admMvcModel->listar($id_turma);
+
+        $porCategoria = array_fill_keys(array_keys($categorias), []);
+
+        foreach ($publicacoes as $publicacao) {
+
+            $tipo = $publicacao['tipo'];
+
+            if (isset($porCategoria[$tipo])) {
+                $porCategoria[$tipo][] = $publicacao;
+            }
+        }
+
+        include __DIR__ . '/../view/painelAdm.php';
     }
 
-    public function criar() {
+    // Criar publicação
+    public function criar(){
 
-        if (!isset($_SESSION['id'])) {
-            header("Location: index.php");
-            exit;
+        if (!$this->verificarAcesso()) {
+            return;
         }
 
-        if (isset($_POST['descricao']) && !empty(trim($_POST['descricao']))) {
-            $id_usuario = $_SESSION['id'];
-            $this->admMvcModel->criar($_POST['descricao'], $id_usuario);
+        $tipo = $_POST['tipo'] ?? '';
+        $descricao = trim($_POST['descricao'] ?? '');
+
+        $categorias = ['atividade', 'trabalho', 'prova', 'projeto'];
+
+        if (in_array($tipo, $categorias) && $descricao !== '') {
+
+            $this->admMvcModel->criar($tipo,$descricao,$_SESSION['id_turma']);
         }
 
-        header("Location: index.php?action=tarefas");
+        header("Location: index.php?action=painelAdm");
         exit;
     }
 
-    public function excluir() {
-
-        if (!isset($_SESSION['id'])) {
-            header("Location: index.php");
-            exit;
-        }
-
-        if (isset($_GET['id'])) {
-            $id = $_GET['id'];
-            $id_usuario = $_SESSION['id'];
-
-            $this->admMvcModel->excluir($id, $id_usuario);
-        }
-
-        header("Location: index.php?action=tarefas");
-        exit;
-    }
-
+    // Editar publicação
     public function editar() {
 
-        if (!isset($_SESSION['id'])) {
+        if (!$this->verificarAcesso()) {
+            return;
+        }
+
+        $id = (int) ($_POST['id'] ?? 0);
+        $descricao = trim($_POST['descricao'] ?? '');
+
+        if ($id > 0 && $descricao !== '') {
+
+            $this->admMvcModel->editar($descricao,$id,$_SESSION['id_turma']);
+        }
+
+        header("Location: index.php?action=painelAdm");
+        exit;
+    }
+
+    // Excluir publicação
+    public function excluir() {
+
+        if (!$this->verificarAcesso()) {
+            return;
+        }
+
+        $id = (int) ($_POST['id'] ?? 0);
+
+        if ($id > 0) {
+
+            $this->admMvcModel->excluir($id,$_SESSION['id_turma']);
+        }
+
+        header("Location: index.php?action=painelAdm");
+        exit;
+    }
+
+    // Verificar se é administrador
+    private function verificarAcesso() {
+
+        if (!isset($_SESSION['id_adm']) || !isset($_SESSION['id_turma']) || ($_SESSION['tipo'] ?? '') !== 'adm') {
             header("Location: index.php");
             exit;
         }
 
-        if (isset($_POST['id']) && isset($_POST['descricao']) && !empty(trim($_POST['descricao']))) {
-
-            $id = $_POST['id'];
-            $descricao = $_POST['descricao'];
-            $id_usuario = $_SESSION['id'];
-
-            $this->admMvcModel->editar($descricao, $id, $id_usuario);
-        }
-
-        header("Location: index.php?action=tarefas");
-        exit;
+        return true;
     }
 }
+
 ?>

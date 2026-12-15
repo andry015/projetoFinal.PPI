@@ -1,62 +1,60 @@
 <?php
 
-    if (session_status() === PHP_SESSION_NONE) {
-        session_start();
-    }
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
-    require_once __DIR__ . '/app/controller/admMvcController.php';
-    require_once __DIR__ . '/app/controller/usuarioController.php';
-    require_once __DIR__ . '/app/controller/admController.php';
+require_once __DIR__ . '/app/controller/admMvcController.php';
+require_once __DIR__ . '/app/controller/usuarioController.php';
+require_once __DIR__ . '/app/controller/admcontroller.php';
 
-    $controller = new admMvcController();
-    $usuarioController = new UsuarioController();
-    $admcontroller = new admController();
+$admMvccontroller = new admMvcController();
+$usuarioController = new UsuarioController();
+$admcontroller = new admController();
 
-    $action = $_GET['action'] ?? 'index';
+$action = $_GET['action'] ?? 'index';
 
-    switch ($action) {
+switch ($action) {
 
-        case 'criar':
-            $controller->criar();
-            break;
+    case 'criar':
+        $admMvccontroller->criar();
+        break;
 
-        case 'excluir':
-            $controller->excluir();
-            break;
+    case 'editar':
+        $admMvccontroller->editar();
+        break;
 
-        case 'editar':
-            $controller->editar();
-            break;
+    case 'excluir':
+        $admMvccontroller->excluir();
+        break;
 
-        case 'tarefas':
-            $controller->index();
-            break;
+    case 'painelAdm':
+        $admMvccontroller->index();
+        break;
 
-        case 'autenticar':
-            $usuarioController->autenticar();
-            break;
-        case 'loginadm':
-            $usuarioController->loginadm();
-            break;
+    case 'autenticar':
+        $usuarioController->autenticar();
+        break;
 
-        case 'logout':
-            $usuarioController->logout();
-            break;
+    case 'loginadm':
+        $usuarioController->loginadm();
+        break;
 
-        case 'painelAluno':
-            $usuarioController->painelAluno();
-            break;
+    case 'logout':
+        $usuarioController->logout();
+        break;
 
-        case 'verificarSenha':
-            $admcontroller->verificarSenha();
-            break;
+    case 'painelAluno':
+        $usuarioController->painelAluno();
+        break;
 
-        case 'painelAdm':
-            $admcontroller->painelAdm();
-            break;
+    case 'verificarSenha':
+        $admcontroller->verificarSenha();
+        break;
 
-        default:
-            $usuarioController->index();
-            break;
-    }
+    default:
+        $usuarioController->index();
+        break;
+}
+
 ?>

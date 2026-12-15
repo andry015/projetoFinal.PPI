@@ -75,9 +75,35 @@ p { margin: 0 0 12px; }
 small { color: var(--texto-suave); }
 hr { border: 0; border-top: 1px solid var(--borda); margin: 12px 0; }
 
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+}
 
+.modal-conteudo {
+    background-color: white;
+    width: 300px;
+    margin: 150px auto;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.inline {
+    display: inline;
+}
+
+.formulario-publicacao {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
 /* =========================================================
-   3. FORMULÁRIOS E CAMPOS
+    3. FORMULÁRIOS E CAMPOS
    ========================================================= */
 form {
   display: flex;
@@ -267,21 +293,50 @@ p[style*="color: red"] {
 /* =========================================================
    6. PAINEL DO ADMINISTRADOR: formulário "Acrescente uma lista"
    ========================================================= */
-body > h2 + form[action*="painelAdm"] {
-  flex-direction: row;
-  flex-wrap: wrap;
-  justify-content: center;
-  width: 100%;
-  max-width: 720px;
-  padding: 16px;
-  background: #fff;
-  border: 1px solid var(--borda);
-  border-radius: 18px;
-  box-shadow: var(--sombra);
+
+body > h2 + form[action*="criar"] {
+    display: block;
+    width: 100%;
+    max-width: 760px;
+    padding: 16px;
+    background: #fff;
+    border: 1px solid var(--borda);
+    border-radius: 18px;
+    box-shadow: var(--sombra);
 }
 
-body > h2 + form[action*="painelAdm"] input[type="text"] {
-  flex: 1 1 240px;
+.formulario-publicacao {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.formulario-publicacao input[type="text"] {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+}
+
+.formulario-publicacao select {
+    width: 165px;
+    flex-shrink: 0;
+}
+
+.formulario-publicacao button {
+    flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+    .formulario-publicacao {
+        flex-wrap: wrap;
+    }
+
+    .formulario-publicacao input[type="text"] {
+        flex-basis: 100%;
+    }
 }
 
 

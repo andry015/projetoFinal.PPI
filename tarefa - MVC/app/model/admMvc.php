@@ -2,71 +2,84 @@
 
 require_once __DIR__ . '/../config/database.php';
 
-class admMvc{
+class admMvc {
+
     private $conn;
 
-    public function __construct(){
+    public function __construct() {
         $db = new Database();
         $this->conn = $db->conectar();
     }
 
-    # Listar
+    // Listar publicações da turma
+    public function listar($id_turma) {
 
-    public function listar($id_usuario){
-    $id_usuario = intval($id_usuario);
-    $tarefas = [];
+        $sql = "SELECT * FROM mural WHERE id_turma = ?
+                ORDER BY data_criacao DESC";
 
-    $sql = "SELECT * FROM mural
-            WHERE id_usuario = $id_usuario
-            ORDER BY data_criacao DESC";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("i", $id_turma);
+        $stmt->execute();
 
-    $resultado = $this->conn->query($sql);
+        $resultado = $stmt->get_result();
 
-    if($resultado->num_rows > 0){
-        while($row = $resultado->fetch_assoc()){
-            $tarefas[] = $row;
-        }
-    }
+        $publicacoes = [];
 
-    return $tarefas;
-    }
-
-    # Criar
-
-    public function criar($descricao, $id_usuario){
-    $descricao = $this->conn->real_escape_string($descricao);
-    $id_usuario = intval($id_usuario);
-
-    $sql = "INSERT INTO mural (descricao, id_usuario)
-            VALUES ('$descricao', $id_usuario)";
-
-    return $this->conn->query($sql);
-    }
-
-    #Excluir
-
-    public function excluir($id, $id_usuario){
-    $id = intval($id);
-    $id_usuario = intval($id_usuario);
-
-    $sql = "DELETE FROM mural
-            WHERE id = $id AND id_usuario = $id_usuario";
-
-    return $this->conn->query($sql);
+        while ($row = $resultado->fetch_assoc()) {
+            $publicacoes[] = $row;
         }
 
-    #editar
+        $stmt->close();
 
-        public function editar($descricao, $id, $id_usuario){
-        $descricao = $this->conn->real_escape_string($descricao);
-        $id = intval($id);
-        $id_usuario = intval($id_usuario);
+        return $publicacoes;
+    }
 
-        $sql = "UPDATE mural
-                SET descricao = '$descricao'
-                WHERE id = $id AND id_usuario = $id_usuario";
+    // Criar publicação
+    public function criar($tipo, $descricao, $id_turma) {
 
-        return $this->conn->query($sql);
+        $sql = "INSERT INTO mural (tipo, descricao, id_turma)
+                VALUES (?, ?, ?)";
+
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("ssi", $tipo, $descricao, $id_turma);
+
+        $resultado = $stmt->execute();
+
+        $stmt->close();
+
+        return $resultado;
+    }
+
+    // Editar publicação
+    public function editar($descricao, $id, $id_turma) {
+
+        $sql = "UPDATE mural SET descricao = ?
+                WHERE id = ? AND id_turma = ?";
+
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("sii", $descricao, $id, $id_turma);
+
+        $resultado = $stmt->execute();
+
+        $stmt->close();
+
+        return $resultado;
+    }
+
+    // Excluir publicação
+    public function excluir($id, $id_turma) {
+
+        $sql = "DELETE FROM mural
+                WHERE id = ? AND id_turma = ?";
+
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("ii", $id, $id_turma);
+
+        $resultado = $stmt->execute();
+
+        $stmt->close();
+
+        return $resultado;
     }
 }
 

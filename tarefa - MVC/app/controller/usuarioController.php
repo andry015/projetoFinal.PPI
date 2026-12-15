@@ -23,14 +23,9 @@ class UsuarioController {
         $turma = trim($_POST['turma'] ?? '');
         $senha = trim($_POST['senha'] ?? '');
 
-        if (
-            empty($turma) ||
-            ($adm_sim_nao !== 'true' && $adm_sim_nao !== 'false') ||
-            ($adm_sim_nao === 'false' && empty($senha))
-        ) {
+        if (empty($turma) || ($adm_sim_nao !== 'true' && $adm_sim_nao !== 'false') || ($adm_sim_nao === 'false' && empty($senha))) {
             $erro = "Preencha todos os campos!";
             $turmas = $this->UsuarioModel->listarTurmas();
-
             include __DIR__ . '/../view/login.php';
             exit;
         }

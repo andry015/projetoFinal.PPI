@@ -38,17 +38,5 @@ class admController {
         include __DIR__ . '/../view/loginadm.php';
         exit;
     }
-
-    public function painelAdm() {
-        if (
-            !isset($_SESSION['id_adm']) ||
-            ($_SESSION['tipo'] ?? '') !== 'adm'
-        ) {
-            header("Location: index.php");
-            exit;
-        }
-
-        include __DIR__ . '/../view/painelAdm.php';
-    }
 }
 ?>
