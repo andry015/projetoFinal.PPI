@@ -41,9 +41,8 @@ class UsuarioController {
         }
 
         // ENTRADA DO ADMINISTRADOR
-        // ENTRADA DO ADMINISTRADOR
         if ($adm_sim_nao === 'true') {
-
+            if (password_verify($senha, $dadosTurma['senha'])) {
             $_SESSION = [];
             session_regenerate_id(true);
 
@@ -54,9 +53,9 @@ class UsuarioController {
 
             header("Location: index.php?action=loginadm");
             exit;
+            }
         }
 
-        // ENTRADA DO ALUNO
         // ENTRADA DO ALUNO
         if (password_verify($senha, $dadosTurma['senha'])) {
 
@@ -80,17 +79,12 @@ class UsuarioController {
 
     public function painelAluno() {
 
-        if (
-            !isset($_SESSION['id_turma']) ||
-            ($_SESSION['tipo'] ?? '') !== 'aluno'
-        ) {
+        if (!isset($_SESSION['id_turma']) || ($_SESSION['tipo'] ?? '') !== 'aluno'){
             header("Location: index.php");
             exit;
         }
 
-        $publicacoes = $this->UsuarioModel->listarMuralPorTurma(
-            $_SESSION['id_turma']
-        );
+        $publicacoes = $this->UsuarioModel->listarMuralPorTurma($_SESSION['id_turma']);
 
         include __DIR__ . '/../view/painelAluno.php';
     }

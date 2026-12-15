@@ -97,8 +97,7 @@
 
             <form action="index.php?action=editar" method="POST">
 
-                <input type="hidden" name="id" id="editarId"
-                >
+                <input type="hidden" name="id" id="editarId">
 
                 <input type="text" name="descricao" id="editarDescricao" required>
 
