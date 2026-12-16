@@ -24,7 +24,7 @@
 
             <select name="tipo">
 
-                <?php foreach ($categorias as $valor => $rotulo): ?>
+                <?php foreach ($categorias ?? [] as $valor => $rotulo): ?>
 
                     <option value="<?php echo $valor; ?>">
                         <?php echo $rotulo; ?>
@@ -40,7 +40,7 @@
 
     </form>
 
-    <?php foreach ($categorias as $valor => $rotulo): ?>
+    <?php foreach ($categorias ?? [] as $valor => $rotulo): ?>
 
         <h3><?php echo $rotulo; ?></h3>
 
