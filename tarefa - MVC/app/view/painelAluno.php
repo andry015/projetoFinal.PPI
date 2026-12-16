@@ -35,7 +35,7 @@
 
                 <?php
                 $encontrou = false;
-                foreach ($publicacoes as $publicacao):
+                foreach ($publicacoes ?? [] as $publicacao):
                     if ($publicacao['tipo'] === $tipo):
                         $encontrou = true;
                 ?>
