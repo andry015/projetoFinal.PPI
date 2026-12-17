@@ -30,7 +30,7 @@
 
                     <option value="<?php echo $valor; ?>">
                         <?php echo $rotulo; ?>
-                    </option>yy
+                    </option>
 
                 <?php endforeach; ?>
 
@@ -124,13 +124,13 @@
 
     <script>
 
-        function abrirModal(id, descricao) {
+        function abrirModal(id, descricao, data) {
 
             document.getElementById("editarId").value = id;
 
             document.getElementById("editarDescricao").value = descricao;
 
-            document.getElementById("editarData").value = data;y
+            document.getElementById("editarData").value = data;
 
             document.getElementById("modalEditar").style.display = "block";
         }
