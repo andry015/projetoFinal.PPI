@@ -52,12 +52,12 @@ class admMvcController {
 
         $tipo = $_POST['tipo'] ?? '';
         $descricao = trim($_POST['descricao'] ?? '');
+        $data_evento = $this->formatarData($_POST['data_evento'] ?? '');
 
         $categorias = ['atividade', 'trabalho', 'prova', 'projeto'];
 
-        if (in_array($tipo, $categorias) && $descricao !== '') {
-
-            $this->admMvcModel->criar($tipo,$descricao,$_SESSION['id_turma']);
+        if (in_array($tipo, $categorias) && $descricao !== '' && $data_evento !== null) {
+        $this->admMvcModel->criar($tipo, $descricao, $data_evento, $_SESSION['id_turma']);
         }
 
         header("Location: index.php?action=painelAdm");
@@ -73,10 +73,10 @@ class admMvcController {
 
         $id = (int) ($_POST['id'] ?? 0);
         $descricao = trim($_POST['descricao'] ?? '');
+        $data_evento = $this->formatarData($_POST['data_evento'] ?? '');
 
-        if ($id > 0 && $descricao !== '') {
-
-            $this->admMvcModel->editar($descricao,$id,$_SESSION['id_turma']);
+        if ($id > 0 && $descricao !== '' && $data_evento !== null) {
+        $this->admMvcModel->editar($descricao, $data_evento, $id, $_SESSION['id_turma']);
         }
 
         header("Location: index.php?action=painelAdm");
@@ -99,6 +99,12 @@ class admMvcController {
 
         header("Location: index.php?action=painelAdm");
         exit;
+    }
+
+    // Converte a data do formulário para o formato do MySQL
+    private function formatarData($valor) {
+    $data = DateTime::createFromFormat('Y-m-d\TH:i', $valor);
+    return $data ? $data->format('Y-m-d H:i:s') : null;
     }
 
     // Verificar se é administrador

@@ -41,8 +41,8 @@ class Usuario {
 
     public function listarMuralPorTurma($id_turma) {
 
-        $sql = "SELECT id, tipo, descricao, data_criacao FROM mural WHERE id_turma = ?
-                ORDER BY data_criacao DESC";
+       $sql = "SELECT id, tipo, descricao, data_evento FROM mural WHERE id_turma = ?
+               ORDER BY data_evento IS NULL, data_evento ASC";
 
         $stmt = $this->conn->prepare($sql);
         $stmt->bind_param("i", $id_turma);

@@ -42,10 +42,9 @@
                     <article class="card">
                         <p><?php echo htmlspecialchars($publicacao['descricao']); ?></p>
                         <small>
-                            <?php
-                            $data = new DateTime($publicacao['data_criacao']);
-                            echo htmlspecialchars($data->format('d/m/Y H:i'));
-                            ?>
+                            <?php if (!empty($publicacao['data_evento'])): ?>
+                            <small><?php echo date('d/m/Y H:i', strtotime($publicacao['data_evento'])); ?></small>
+                            <?php endif; ?>
                         </small>
                     </article>
                 <?php

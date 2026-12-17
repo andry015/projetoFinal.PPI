@@ -15,7 +15,7 @@ class admMvc {
     public function listar($id_turma) {
 
         $sql = "SELECT * FROM mural WHERE id_turma = ?
-                ORDER BY data_criacao DESC";
+                ORDER BY data_evento IS NULL, data_evento ASC";
 
         $stmt = $this->conn->prepare($sql);
         $stmt->bind_param("i", $id_turma);
@@ -35,35 +35,35 @@ class admMvc {
     }
 
     // Criar publicação
-    public function criar($tipo, $descricao, $id_turma) {
+    public function criar($tipo, $descricao, $data_evento, $id_turma) {
 
-        $sql = "INSERT INTO mural (tipo, descricao, id_turma)
-                VALUES (?, ?, ?)";
+    $sql = "INSERT INTO mural (tipo, descricao, data_evento, id_turma)
+            VALUES (?, ?, ?, ?)";
 
-        $stmt = $this->conn->prepare($sql);
-        $stmt->bind_param("ssi", $tipo, $descricao, $id_turma);
+    $stmt = $this->conn->prepare($sql);
+    $stmt->bind_param("sssi", $tipo, $descricao, $data_evento, $id_turma);
 
-        $resultado = $stmt->execute();
+    $resultado = $stmt->execute();
 
-        $stmt->close();
+    $stmt->close();
 
-        return $resultado;
+    return $resultado;
     }
 
     // Editar publicação
-    public function editar($descricao, $id, $id_turma) {
+    public function editar($descricao, $data_evento, $id, $id_turma) {
 
-        $sql = "UPDATE mural SET descricao = ?
-                WHERE id = ? AND id_turma = ?";
+    $sql = "UPDATE mural SET descricao = ?, data_evento = ?
+            WHERE id = ? AND id_turma = ?";
 
-        $stmt = $this->conn->prepare($sql);
-        $stmt->bind_param("sii", $descricao, $id, $id_turma);
+    $stmt = $this->conn->prepare($sql);
+    $stmt->bind_param("ssii", $descricao, $data_evento, $id, $id_turma);
 
-        $resultado = $stmt->execute();
+    $resultado = $stmt->execute();
+    
+    $stmt->close();
 
-        $stmt->close();
-
-        return $resultado;
+    return $resultado;
     }
 
     // Excluir publicação
